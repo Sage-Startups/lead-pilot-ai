@@ -48,7 +48,7 @@ Copy `.env.example` to `.env.local` and fill in:
 
 | Variable | Purpose | Default if unset |
 | --- | --- | --- |
-| `NEXT_PUBLIC_FLIPPA_URL` | Live Flippa listing URL used by every “View the Flippa Listing” button | `https://flippa.com/REPLACE-WITH-YOUR-LISTING-ID` |
+| `NEXT_PUBLIC_FLIPPA_URL` | Overrides the Flippa listing URL used by every “View the Flippa Listing” button | The live listing URL baked into `src/config/brand.ts` |
 | `NEXT_PUBLIC_SITE_URL` | Canonical deployed URL, used for metadata, sitemap and robots | `https://leadpilot.example.com` |
 
 Both are public (`NEXT_PUBLIC_`) and safe to expose. Nothing secret belongs in
@@ -103,8 +103,8 @@ approval states). Rules for editing it:
 
 ## Pre-launch checklist
 
-- [ ] Set `NEXT_PUBLIC_FLIPPA_URL` to the live listing (search the repo for
-      `REPLACE-WITH-YOUR-LISTING-ID` — none should remain at runtime).
+- [ ] Confirm the Flippa listing URL in `src/config/brand.ts` (or the
+      `NEXT_PUBLIC_FLIPPA_URL` override) points at the live listing.
 - [ ] Set `NEXT_PUBLIC_SITE_URL` to the real domain.
 - [ ] Replace the contact placeholders in `/privacy` and `/terms` and have
       both pages reviewed by a solicitor.

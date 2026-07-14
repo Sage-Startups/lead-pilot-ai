@@ -24,12 +24,12 @@ export const brand = {
     "A buyer-owned AI Lead Finder employee, configured for one business and sold as a one-off digital asset.",
 
   /**
-   * Flippa listing URL. Placeholder until the listing is live —
-   * set NEXT_PUBLIC_FLIPPA_URL in your environment (see .env.example).
+   * Flippa listing URL. NEXT_PUBLIC_FLIPPA_URL overrides this if set
+   * (see .env.example).
    */
   flippaUrl:
     process.env.NEXT_PUBLIC_FLIPPA_URL ??
-    "https://flippa.com/REPLACE-WITH-YOUR-LISTING-ID",
+    "https://flippa.com/13438136-ai-lead-finder-employee-with-private-dashboard-and-custom-deployment-the-new-ai-employee-world-not-a-agent-or-bot-earn-with-1-click",
 
   /**
    * Canonical site URL for metadata, sitemap and robots.
