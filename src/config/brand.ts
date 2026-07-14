@@ -41,7 +41,7 @@ export const brand = {
   supportPeriod: "30 days",
 
   /** Currency symbol used by the illustrative economics calculator. */
-  currencySymbol: "£",
+  currencySymbol: "$",
 
   /** Label applied to every piece of fictional dashboard content. */
   demoBadgeLabel: "Demonstration Data",
