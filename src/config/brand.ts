@@ -24,12 +24,21 @@ export const brand = {
     "A buyer-owned AI Lead Finder employee, configured for one business and sold as a one-off digital asset.",
 
   /**
-   * Flippa listing URL. NEXT_PUBLIC_FLIPPA_URL overrides this if set
-   * (see .env.example).
+   * Flippa listing URL. NEXT_PUBLIC_FLIPPA_LISTING_URL (or the legacy
+   * NEXT_PUBLIC_FLIPPA_URL) overrides this if set (see .env.example).
    */
   flippaUrl:
+    process.env.NEXT_PUBLIC_FLIPPA_LISTING_URL ??
     process.env.NEXT_PUBLIC_FLIPPA_URL ??
     "https://flippa.com/13438136-ai-lead-finder-employee-with-private-dashboard-and-custom-deployment-the-new-ai-employee-world-not-a-agent-or-bot-earn-with-1-click",
+
+  /**
+   * Stripe-hosted Payment Link for the one-off direct purchase.
+   * Public checkout URL only — never put Stripe secret keys anywhere in
+   * this repo. When unset, the Buy Direct button renders disabled with a
+   * "being configured" note.
+   */
+  stripePaymentLink: process.env.NEXT_PUBLIC_STRIPE_PAYMENT_LINK ?? "",
 
   /**
    * Canonical site URL for metadata, sitemap and robots.

@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ExternalLink, MonitorPlay } from "lucide-react";
+import { CtaTrio } from "@/components/cta-trio";
 import { brand } from "@/config/brand";
 
 export function FinalCta() {
@@ -11,30 +10,15 @@ export function FinalCta() {
       />
       <div className="relative mx-auto w-full max-w-4xl px-4 py-20 text-center sm:px-6 sm:py-28">
         <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-          Acquire a Private AI Lead Finder Built for Your Market.
+          Choose How You Want to Proceed
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-400">
-          One buyer. One configuration. One independent deployment — with
-          source code, documentation and {brand.supportPeriod} of defined
-          post-sale support included.
+          Purchase the {brand.employeeRole} directly, view the live Flippa
+          listing, or contact me to discuss how the employee can be configured
+          for your business.
         </p>
-        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <a
-            href={brand.flippaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-600 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_-8px_rgba(37,99,235,0.7)] transition-colors hover:bg-accent-500"
-          >
-            View the Flippa Listing
-            <ExternalLink className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <Link
-            href="/preview"
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-line-700 bg-panel-800 px-7 py-3.5 text-sm font-semibold text-slate-200 transition-colors hover:bg-panel-700"
-          >
-            <MonitorPlay className="h-4.5 w-4.5" aria-hidden="true" />
-            Explore the Preview First
-          </Link>
+        <div className="mt-9">
+          <CtaTrio align="center" showTerms />
         </div>
         <p className="mx-auto mt-10 max-w-2xl text-xs leading-relaxed text-slate-500">
           {brand.disclosure}

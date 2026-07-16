@@ -11,6 +11,7 @@ import { QualityControl } from "@/components/landing/quality-control";
 import { BuyerReceives } from "@/components/landing/buyer-receives";
 import { Ownership } from "@/components/landing/ownership";
 import { Faq } from "@/components/landing/faq";
+import { ContactSection } from "@/components/landing/contact-section";
 import { FinalCta } from "@/components/landing/final-cta";
 
 export default function HomePage() {
@@ -29,6 +30,7 @@ export default function HomePage() {
         <BuyerReceives />
         <Ownership />
         <Faq />
+        <ContactSection />
         <FinalCta />
       </main>
       <SiteFooter />

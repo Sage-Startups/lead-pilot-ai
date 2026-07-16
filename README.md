@@ -46,13 +46,30 @@ npm run start      # serve the production build locally
 
 Copy `.env.example` to `.env.local` and fill in:
 
-| Variable | Purpose | Default if unset |
-| --- | --- | --- |
-| `NEXT_PUBLIC_FLIPPA_URL` | Overrides the Flippa listing URL used by every “View the Flippa Listing” button | The live listing URL baked into `src/config/brand.ts` |
-| `NEXT_PUBLIC_SITE_URL` | Canonical deployed URL, used for metadata, sitemap and robots | `https://leadpilot.example.com` |
+| Variable | Type | Purpose | If unset |
+| --- | --- | --- | --- |
+| `NEXT_PUBLIC_STRIPE_PAYMENT_LINK` | Public | Stripe-hosted Payment Link opened by the **Buy Direct** buttons (one-time purchase; no recurring billing) | Buy Direct renders disabled with “Direct checkout is being configured.” |
+| `NEXT_PUBLIC_FLIPPA_LISTING_URL` | Public | Overrides the Flippa listing URL used by every Flippa button | Falls back to the live listing URL baked into `src/config/brand.ts` |
+| `NEXT_PUBLIC_SITE_URL` | Public | Canonical deployed URL, used for metadata, sitemap and robots | `https://leadpilot.example.com` |
+| `CONTACT_TO_EMAIL` | Server-only | Inbox that receives contact-form enquiries | Contact form returns a friendly “not configured” error |
+| `EMAIL_FROM` | Server-only | Verified Resend sender, e.g. `LeadPilot <hello@your-domain.com>` | Same as above |
+| `RESEND_API_KEY` | Server-only | Resend API key used by `src/app/api/contact/route.ts` | Same as above |
 
-Both are public (`NEXT_PUBLIC_`) and safe to expose. Nothing secret belongs in
-this project's environment.
+**Where to set them**
+
+- **Local development:** put them in `.env.local` (git-ignored). Restart
+  `npm run dev` after changes.
+- **Railway:** service → **Variables** tab → add each variable → redeploy.
+  `NEXT_PUBLIC_*` values are baked in at build time, so a redeploy (not just
+  a restart) is required after changing them.
+- **Vercel:** project → **Settings → Environment Variables** (set for
+  Production and Preview) → redeploy.
+
+Only `NEXT_PUBLIC_*` values ever reach the browser. `RESEND_API_KEY`,
+`EMAIL_FROM` and `CONTACT_TO_EMAIL` are read exclusively inside the server
+route and must never be prefixed with `NEXT_PUBLIC_`. No Stripe secret key
+(`sk_...`) is needed anywhere — the Buy Direct button uses a Stripe-hosted
+Payment Link only.
 
 ## Brand configuration
 
@@ -104,7 +121,11 @@ approval states). Rules for editing it:
 ## Pre-launch checklist
 
 - [ ] Confirm the Flippa listing URL in `src/config/brand.ts` (or the
-      `NEXT_PUBLIC_FLIPPA_URL` override) points at the live listing.
+      `NEXT_PUBLIC_FLIPPA_LISTING_URL` override) points at the live listing.
+- [ ] Create the Stripe Payment Link (one-time price, not recurring) and set
+      `NEXT_PUBLIC_STRIPE_PAYMENT_LINK`.
+- [ ] Set `RESEND_API_KEY`, `EMAIL_FROM` (verified sender) and
+      `CONTACT_TO_EMAIL`, then send a test enquiry through the contact form.
 - [ ] Set `NEXT_PUBLIC_SITE_URL` to the real domain.
 - [ ] Replace the contact placeholders in `/privacy` and `/terms` and have
       both pages reviewed by a solicitor.

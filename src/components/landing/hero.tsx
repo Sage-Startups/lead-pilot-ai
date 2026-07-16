@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, MonitorPlay } from "lucide-react";
+import { CtaTrio } from "@/components/cta-trio";
 import { brand } from "@/config/brand";
 
 export function Hero() {
@@ -30,17 +31,25 @@ export function Hero() {
             human approval system.
           </p>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <p className="mt-8 text-sm font-medium text-slate-300">
+            Buy securely through Stripe, complete the purchase through Flippa,
+            or contact me to discuss your requirements first.
+          </p>
+          <div className="mt-4">
+            <CtaTrio align="start" showTerms />
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link
               href="/preview"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-600 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_-8px_rgba(37,99,235,0.7)] transition-colors hover:bg-accent-500"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-400 transition-colors hover:text-accent-500"
             >
-              <MonitorPlay className="h-4.5 w-4.5" aria-hidden="true" />
+              <MonitorPlay className="h-4 w-4" aria-hidden="true" />
               View the Dashboard Preview
             </Link>
             <Link
               href="/#included"
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-line-700 bg-panel-800 px-6 py-3.5 text-sm font-semibold text-slate-200 transition-colors hover:border-line-700 hover:bg-panel-700"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 transition-colors hover:text-white"
             >
               See What the Buyer Receives
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
