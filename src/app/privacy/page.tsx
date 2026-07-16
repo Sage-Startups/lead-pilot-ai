@@ -43,9 +43,19 @@ export default function PrivacyPage() {
       <section>
         <h2>Cookies and analytics</h2>
         <p>
-          This site sets no marketing cookies and, as shipped, includes no
-          analytics. If the seller later adds an analytics tool, this policy
-          must be updated first to describe it.
+          This site uses Google Analytics (gtag.js) to understand aggregate
+          traffic and measure advertising performance. Google Analytics sets
+          cookies and processes usage data such as pages viewed, approximate
+          location and device or browser information. This data is used only in
+          aggregate to improve the site and evaluate campaigns; it is not used
+          to identify you personally by the seller.
+        </p>
+        <p>
+          You can opt out using Google&apos;s browser add-on, your browser&apos;s
+          cookie controls, or by blocking analytics cookies. Google&apos;s own
+          handling of this data is governed by its privacy policy. [Seller: if
+          you serve visitors in the EU/UK, add a cookie-consent banner and
+          update this section on legal advice before launch.]
         </p>
       </section>
       <section>
