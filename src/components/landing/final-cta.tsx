@@ -20,6 +20,28 @@ export function FinalCta() {
         <div className="mt-9">
           <CtaTrio align="center" showTerms />
         </div>
+
+        <div className="mt-10 flex flex-col items-center gap-2">
+          <p className="text-xs font-medium tracking-wide text-slate-500 uppercase">
+            Also listed on
+          </p>
+          <a
+            href="https://buysellstartups.com/listings/lead-pilot-os-ms3433y6"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block rounded-md transition-opacity hover:opacity-90"
+          >
+            {/* External marketplace badge served dynamically by Buy Sell Startups */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://buysellstartups.com/api/badge/lead-pilot-os-ms3433y6"
+              alt="For Sale on Buy Sell Startups"
+              width={280}
+              height={68}
+            />
+          </a>
+        </div>
+
         <p className="mx-auto mt-10 max-w-2xl text-xs leading-relaxed text-slate-500">
           {brand.disclosure}
         </p>
